@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listas de Compras</title>
+</head>
+<body>
+    <h1>Listas de Compras</h1>
+
+    <!-- Criar nova lista -->
+    <form th:action="@{/listas}" method="post">
+        <input type="text" name="nome" placeholder="Nome da lista" required>
+        <button type="submit">Criar Lista</button>
+    </form>
+
+    <hr>
+
+    <!-- Listar todas as listas -->
+    <div th:each="lista : ${listas}">
+        <h2 th:text="${lista.nome}"></h2>
+
+        <!-- Form para adicionar itens -->
+        <form th:action="@{'/listas/' + ${lista.id} + '/itens'}" method="post">
+            <input type="text" name="nome" placeholder="Novo item" required>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <!-- Exibir itens da lista -->
+        <ul>
+            <li th:each="item : ${lista.itens}">
+                <span th:text="${item.nome}"
+                      th:style="${item.comprado} ? 'text-decoration: line-through;' : ''"></span>
+
+                <!-- Botão de checklist -->
+                <form th:action="@{'/listas/itens/' + ${item.id} + '/toggle'}" method="post" style="display:inline;">
+                    <button type="submit" th:text="${item.comprado} ? 'Desmarcar' : 'Comprar'"></button>
+                </form>
+            </li>
+        </ul>
+
+        <!-- Excluir lista -->
+        <form th:action="@{'/listas/' + ${lista.id} + '/excluir'}" method="post">
+            <button type="submit">Excluir Lista</button>
+        </form>
+
+        <hr>
+    </div>
+</body>
+</html>
