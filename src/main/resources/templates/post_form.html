@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Publicação — Vienna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.css" rel="stylesheet"/>
+</head>
+<body class="bg-base-200 py-10">
+
+<div class="max-w-xl mx-auto">
+    <div class="card bg-white shadow-md p-6">
+        <h2 class="text-xl font-bold mb-4">Criar publicação</h2>
+        <form action="/tasks/form" method="post">
+            <input type="hidden" name="authorName" value="Seu Nome">
+            <input type="hidden" name="username" value="voce">
+            <input type="hidden" name="avatar" value="/img/default-avatar.png">
+            <textarea name="content" class="textarea textarea-bordered w-full h-40" placeholder="Compartilhe algo..."></textarea>
+            <button class="btn btn-primary mt-4 w-full">Publicar</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

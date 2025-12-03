@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vienna — Feed</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.css" rel="stylesheet"/>
+</head>
+<body class="bg-base-200 min-h-screen">
+
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-72 p-6 bg-white shadow-md min-h-screen">
+        <h1 class="text-4xl font-extrabold text-purple-600 mb-1">Vienna</h1>
+        <p class="text-sm text-gray-500 mb-6">Slow down, you're doing fine</p>
+
+        <ul class="menu">
+            <li><a href="/tasks" class="font-medium">🏠 Início</a></li>
+            <li><a href="/listas">💬 Mensagens</a></li>
+            <li><a href="/login">🔐 Login</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 p-10">
+        <div class="max-w-2xl mx-auto">
+
+            <!-- Caixa de postagem -->
+            <div class="card bg-white shadow-md p-6 mb-6 rounded-lg">
+                <form action="/post_form.html" method="post">
+                    <input type="hidden" name="authorName" value="Seu Nome">
+                    <input type="hidden" name="username" value="voce">
+                    <input type="hidden" name="avatar" value="/img/default-avatar.png">
+
+                    <textarea name="content" class="textarea textarea-bordered w-full h-28"
+                              placeholder="Como você está se sentindo hoje?"></textarea>
+
+                    <div class="flex justify-end mt-4">
+                        <button class="btn btn-primary">Publicar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Feed: cada post -->
+            <div th:if="${posts.size() == 0}" class="text-center text-gray-500 mb-6">
+                Sem publicações ainda — seja o primeiro a compartilhar algo.
+            </div>
+
+            <div th:each="p : ${posts}" class="card bg-white shadow-md p-5 mb-4 rounded-lg">
+                <div class="flex items-start gap-4">
+                    <img th:src="${p.avatar != null ? p.avatar : '/img/default-avatar.png'}"
+                         class="w-12 h-12 rounded-full object-cover"/>
+
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <strong th:text="${p.authorName}">Seu Nome</strong>
+                                <span class="text-sm text-gray-500 ml-2">@<span th:text="${p.username}">voce</span> ·
+                                    <span th:text="${#temporals.format(p.createdAt, 'dd/MM/yyyy HH:mm')}">agora</span>
+                                </span>
+                            </div>
+                            <div>
+                                <!-- menu de três pontos -->
+                                <button class="btn btn-ghost btn-sm">...</button>
+                            </div>
+                        </div>
+
+                        <p class="mt-3 text-gray-800" th:text="${p.content}">Conteúdo do post</p>
+
+                        <div class="border-t mt-4 pt-3 flex items-center gap-6 text-gray-500">
+                            <form th:action="'/tasks/' + ${p.id} + '/like'" method="post">
+                                <button class="btn btn-ghost btn-sm">❤️ <span th:text="${p.likes}">0</span></button>
+                            </form>
+                            <button class="btn btn-ghost btn-sm">💬 0</button>
+                            <button class="btn btn-ghost btn-sm">↗️ Compartilhar</button>
+                        </div>
+
+                        <!-- formulário de comentário (visual) -->
+                        <div class="mt-4">
+                            <form action="#" method="post">
+                                <div class="flex items-center gap-3">
+                                    <img src="/img/default-avatar.png" class="w-8 h-8 rounded-full" />
+                                    <input type="text" placeholder="Escreva um comentário..." class="input input-bordered flex-1" />
+                                    <button class="btn btn-circle btn-primary ml-2">✈</button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SIDEBAR DIREITA -->
+    <aside class="w-80 p-6">
+        <div class="card bg-white shadow p-4 rounded-lg mb-6">
+            <h3 class="font-bold text-lg mb-3">Tópicos em Alta</h3>
+            <ul class="space-y-3 text-sm text-gray-600">
+                <li>#Ansiedade · 2.3K posts</li>
+                <li>#Autocuidado · 1.8K posts</li>
+                <li>#Meditação · 1.5K posts</li>
+                <li>#Terapia Online · 892 posts</li>
+                <li>#Mindfulness · 745 posts</li>
+            </ul>
+        </div>
+
+        <div class="card bg-white shadow p-4 rounded-lg">
+            <h3 class="font-bold text-lg mb-3">Pessoas para Seguir</h3>
+            <ul class="space-y-3 text-sm">
+                <li class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="/img/default-avatar.png" class="w-8 h-8 rounded-full"/>
+                        <div>
+                            <div class="font-medium">Maria Luz</div>
+                            <div class="text-xs text-gray-500">@maria_luz</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Seguir</button>
+                </li>
+            </ul>
+        </div>
+
+    </aside>
+</div>
+
+</body>
+</html>

@@ -1,10 +1,11 @@
 package br.com.etecia.epictask;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ListaComprasApplication {
+public class ViennaAplicattion {
     public static void main(String[] args) {
-        SpringApplication.run(ListaComprasApplication.class, args);
+        SpringApplication.run(EpictaskApplication.class, args);
     }
 }
